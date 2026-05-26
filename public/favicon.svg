@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Sora:wght@800&amp;display=swap');
+      .brand-text {
+        font-family: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 800;
+      }
+    </style>
+    <linearGradient id="grad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B3FE4" />
+      <stop offset="50%" stop-color="#C044A0" />
+      <stop offset="100%" stop-color="#F5591F" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="140" fill="url(#grad)" />
+  <text x="256" y="262" fill="#FFFFFF" font-size="300" text-anchor="middle" dominant-baseline="middle" class="brand-text">S</text>
+</svg>

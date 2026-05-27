@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   BookOpen, Video, Share2, ChevronRight, Play,
   Zap, Clock, TrendingUp, Star, ArrowRight,
-  CheckCircle, Menu, X, Sparkles, BarChart3
+  CheckCircle, Menu, X, Sparkles, BarChart3, ChevronDown
 } from 'lucide-react'
 import './index.css'
 
@@ -1125,6 +1125,133 @@ function Protocol() {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   RESULTS / PROOF
+   ═══════════════════════════════════════════════════════════ */
+const METRICS_DATA = [
+  {
+    value: '48.2M',
+    label: 'VIEWS GENERATED',
+    desc: 'Total accumulated organic views across TikTok, Reels, and Shorts for Sonder-managed books.',
+    badge: 'VIRAL REACH',
+  },
+  {
+    value: '142K+',
+    label: 'COPIES SOLD',
+    desc: 'Directly attributed book sales from automated short-form visual campaigns and links in bio.',
+    badge: 'CONVERSION',
+  },
+  {
+    value: '92.4%',
+    label: 'RETENTION SCORE',
+    desc: 'AI hook optimization rates that outperform traditional book trailers by ten-fold in viewer retention.',
+    badge: 'RETENTION',
+  },
+]
+
+function ResultsProof() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.proof-animate', { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          toggleActions: 'play reverse play reverse',
+        }
+      })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section id="proof" ref={sectionRef} className="section" style={{ background: 'var(--bg)', position: 'relative', overflow: 'hidden' }}>
+      <div style={{
+        position: 'absolute', inset: 0,
+        backgroundImage: `url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80')`,
+        backgroundSize: 'cover', backgroundPosition: 'center',
+        opacity: 0.02,
+        pointerEvents: 'none',
+      }} />
+
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
+        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+          <div className="label proof-animate" style={{ marginBottom: '1.25rem' }}>
+            <TrendingUp size={11}/> The Proof
+          </div>
+          <h2 className="proof-animate" style={{
+            fontFamily: "'Sora',sans-serif", fontWeight: 800,
+            fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '-0.03em',
+            color: '#1A1A2E', lineHeight: 1.15, marginBottom: '1rem',
+          }}>
+            The numbers speak <span className="gradient-text">for themselves</span>
+          </h2>
+          <p className="proof-animate" style={{
+            fontSize: '1.125rem', color: '#6B6B8A', maxWidth: '500px', margin: '0 auto', lineHeight: 1.7,
+          }}>
+            Sonder transforms words into massive visual campaigns, bringing measurable impact to your sales.
+          </p>
+        </div>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '1.5rem',
+        }}>
+          {METRICS_DATA.map((metric, i) => (
+            <div key={i} className="proof-animate feature-card" style={{ height: 'auto', padding: '2.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="label" style={{ background: 'rgba(123,63,228,0.05)', fontSize: '0.6875rem' }}>
+                  {metric.badge}
+                </div>
+                <div className="pulse-dot" />
+              </div>
+              <div>
+                <div style={{
+                  fontFamily: "'Sora', sans-serif",
+                  fontWeight: 800,
+                  fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                  background: 'linear-gradient(135deg,#7B3FE4,#F5591F)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  lineHeight: 1,
+                  letterSpacing: '-0.02em',
+                  marginBottom: '0.5rem',
+                }}>
+                  {metric.value}
+                </div>
+                <div style={{
+                  fontFamily: "'Fira Code', monospace",
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: '#1A1A2E',
+                  letterSpacing: '0.08em',
+                  marginBottom: '1rem',
+                }}>
+                  {metric.label}
+                </div>
+                <p style={{
+                  fontSize: '0.875rem',
+                  color: '#6B6B8A',
+                  lineHeight: 1.6,
+                }}>
+                  {metric.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ═══════════════════════════════════════════════════════════
    PRICING
 ═══════════════════════════════════════════════════════════ */
 const PLANS = [
@@ -1417,6 +1544,311 @@ function Pricing() {
   )
 }
 
+/* ═══════════════════════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════════════════════ */
+const TESTIMONIALS_DATA = [
+  {
+    quote: "I was highly skeptical of automated video editing, but Sonder turned my thriller novel into a 2 million view TikTok in 3 days. My Amazon sales shot up overnight.",
+    author: "Elena Rostova",
+    role: "Author of 'The Whispering Shadows'",
+    metric: "+320% BOOK SALES",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80"
+  },
+  {
+    quote: "Editing videos took me hours. Now, I just upload my chapter, pick my hooks, and schedule. Sonder does all the heavy lifting while I focus on writing my next book.",
+    author: "Marcus Vance",
+    role: "Sci-Fi Novelist",
+    metric: "1.2M VIEWS IN 1 WEEK",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80"
+  },
+  {
+    quote: "Our publishing agency uses Sonder to manage short-form campaigns for 20+ authors. It cut our video production costs by 80% while doubling our total reach.",
+    author: "Sarah Jenkins",
+    role: "Founder, Zenith Publishing",
+    metric: "12M+ COMBINED VIEWS",
+    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&q=80"
+  }
+]
+
+function Testimonials() {
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.test-animate', { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          toggleActions: 'play reverse play reverse',
+        }
+      })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section id="testimonials" ref={sectionRef} className="section" style={{ background: 'var(--bg)', position: 'relative' }}>
+      <div className="container">
+        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+          <div className="label test-animate" style={{ marginBottom: '1.25rem' }}>
+            <Star size={11}/> Testimonials
+          </div>
+          <h2 className="test-animate" style={{
+            fontFamily: "'Sora',sans-serif", fontWeight: 800,
+            fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '-0.03em',
+            color: '#1A1A2E', lineHeight: 1.15, marginBottom: '1rem',
+          }}>
+            Loved by <span className="gradient-text">bestselling authors</span>
+          </h2>
+          <p className="test-animate" style={{
+            fontSize: '1.125rem', color: '#6B6B8A', maxWidth: '500px', margin: '0 auto', lineHeight: 1.7,
+          }}>
+            See how novelists and publishers are using Sonder to build massive organic audiences.
+          </p>
+        </div>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '1.5rem',
+        }}>
+          {TESTIMONIALS_DATA.map((t, i) => (
+            <div key={i} className="test-animate feature-card" style={{ height: 'auto', padding: '2.5rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <div style={{ display: 'flex', gap: '0.125rem' }}>
+                  {[...Array(5)].map((_, idx) => (
+                    <Star key={idx} size={14} fill="var(--accent)" stroke="none" />
+                  ))}
+                </div>
+                <div className="label" style={{
+                  background: 'rgba(245,89,31,0.08)',
+                  color: 'var(--accent)',
+                  borderColor: 'rgba(245,89,31,0.15)',
+                  fontSize: '0.6875rem',
+                }}>
+                  {t.metric}
+                </div>
+              </div>
+
+              <p style={{
+                fontSize: '0.9375rem',
+                lineHeight: 1.7,
+                color: '#1A1A2E',
+                fontStyle: 'italic',
+                flex: 1,
+              }}>
+                "{t.quote}"
+              </p>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', borderTop: '1px solid rgba(123,63,228,0.08)', paddingTop: '1.25rem' }}>
+                <img
+                  src={t.avatar}
+                  alt={t.author}
+                  style={{
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '50%',
+                    objectFit: 'cover',
+                    border: '2px solid rgba(123,63,228,0.15)',
+                  }}
+                />
+                <div>
+                  <div style={{
+                    fontFamily: "'Sora', sans-serif",
+                    fontWeight: 700,
+                    fontSize: '0.9375rem',
+                    color: '#1A1A2E',
+                  }}>
+                    {t.author}
+                  </div>
+                  <div style={{
+                    fontFamily: "'Fira Code', monospace",
+                    fontSize: '0.7rem',
+                    color: '#6B6B8A',
+                  }}>
+                    {t.role}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FAQ
+   ═══════════════════════════════════════════════════════════ */
+const FAQ_DATA = [
+  {
+    question: "How does the AI find the best viral scenes in my book?",
+    answer: "Our natural language processing model scans your entire manuscript, analyzing emotional arcs, plot twists, pacing, and dialogue tension. It scores each passage against high-engagement patterns to extract perfect 30-90 second micro-hooks."
+  },
+  {
+    question: "Do I need any professional video editing experience?",
+    answer: "None at all. Sonder handles the visual backing layouts, typography captions, atmospheric pacing, sound effects, and video transitions. You simply review the script, hit render, and schedule."
+  },
+  {
+    question: "Which file formats and platforms are supported?",
+    answer: "We support manuscript file uploads in PDF, EPUB, and DOCX formats. Sonder produces high-definition portrait (9:16) videos optimized for direct automated publishing to TikTok, Instagram Reels, and YouTube Shorts."
+  },
+  {
+    question: "Is my manuscript safe, secure, and confidential?",
+    answer: "Absolutely. We employ enterprise-grade SSL and data encryption. Your manuscripts are processed through isolated, secure GPU nodes and are immediately deleted after video rendering. We never share, sell, or train public models on your private intellectual property."
+  }
+]
+
+function FAQItem({ item, isOpen, onClick }) {
+  const answerRef = useRef(null)
+
+  return (
+    <div style={{ borderBottom: '1px solid rgba(123,63,228,0.1)', paddingBottom: '1.25rem', paddingTop: '1.25rem' }}>
+      <button
+        onClick={onClick}
+        style={{
+          width: '100%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          background: 'none',
+          border: 'none',
+          cursor: 'pointer',
+          textAlign: 'left',
+          padding: 0,
+        }}
+      >
+        <span style={{
+          fontFamily: "'Sora', sans-serif",
+          fontWeight: 700,
+          fontSize: '1.0625rem',
+          color: '#1A1A2E',
+          transition: 'color 0.3s ease',
+        }}
+          onMouseEnter={e => e.target.style.color = 'var(--primary)'}
+          onMouseLeave={e => { if (!isOpen) e.target.style.color = '#1A1A2E' }}
+        >
+          {item.question}
+        </span>
+        <span style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: '28px',
+          height: '28px',
+          borderRadius: '50%',
+          background: isOpen ? 'linear-gradient(135deg,#7B3FE4,#F5591F)' : 'rgba(123,63,228,0.06)',
+          color: isOpen ? '#fff' : 'var(--primary)',
+          transition: 'all 0.3s ease',
+          transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+          flexShrink: 0,
+          marginLeft: '1rem',
+        }}>
+          <ChevronDown size={14} />
+        </span>
+      </button>
+      <div
+        ref={answerRef}
+        style={{
+          maxHeight: isOpen ? `${answerRef.current?.scrollHeight || 180}px` : '0px',
+          overflow: 'hidden',
+          transition: 'max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.4s ease',
+          opacity: isOpen ? 1 : 0,
+        }}
+      >
+        <p style={{
+          fontSize: '0.9375rem',
+          lineHeight: 1.7,
+          color: '#6B6B8A',
+          marginTop: '1rem',
+          paddingRight: '2rem',
+        }}>
+          {item.answer}
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function FAQ() {
+  const [openIndex, setOpenIndex] = useState(null)
+  const sectionRef = useRef(null)
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.faq-animate', { y: 40, opacity: 0 }, {
+        y: 0, opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+          end: 'bottom 20%',
+          toggleActions: 'play reverse play reverse',
+        }
+      })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section id="faq" ref={sectionRef} className="section" style={{ background: 'var(--bg)', borderTop: '1px solid rgba(123,63,228,0.05)' }}>
+      <div className="container">
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1.5fr',
+          gap: '4rem',
+        }} className="faq-grid">
+          <div className="faq-animate">
+            <div className="label" style={{ marginBottom: '1.25rem' }}>
+              <BookOpen size={11}/> FAQ
+            </div>
+            <h2 style={{
+              fontFamily: "'Sora',sans-serif", fontWeight: 800,
+              fontSize: 'clamp(2rem,5vw,3.5rem)', letterSpacing: '-0.03em',
+              color: '#1A1A2E', lineHeight: 1.15, marginBottom: '1rem',
+            }}>
+              Frequently Asked <span className="gradient-text">Questions</span>
+            </h2>
+            <p style={{
+              fontSize: '1.0625rem', color: '#6B6B8A', lineHeight: 1.7, maxWidth: '420px',
+            }}>
+              Have questions about Sonder? Here are answers to our most common inquiries. Can't find what you are looking for? Reach out to support.
+            </p>
+          </div>
+
+          <div className="faq-animate" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+            {FAQ_DATA.map((item, i) => (
+              <FAQItem
+                key={i}
+                item={item}
+                isOpen={openIndex === i}
+                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+              />
+            ))}
+          </div>
+        </div>
+
+        <style>{`
+          @media (max-width: 900px) {
+            .faq-grid {
+              grid-template-columns: 1fr !important;
+              gap: 2.5rem !important;
+            }
+          }
+        `}</style>
+      </div>
+    </section>
+  )
+}
 
 /* ═══════════════════════════════════════════════════════════
    SIGNUP CTA
@@ -1631,7 +2063,10 @@ export default function App() {
         <Features />
         <Philosophy />
         <Protocol />
+        <ResultsProof />
         <Pricing />
+        <Testimonials />
+        <FAQ />
         <SignupCTA />
       </main>
       <Footer />
